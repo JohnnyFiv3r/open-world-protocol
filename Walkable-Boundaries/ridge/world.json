@@ -1,0 +1,37 @@
+{
+  "profile": "walk/0.1",
+  "world": "https://ridge.example/world.json",
+  "release": 1,
+  "scene": {
+    "path": "ridge.glb",
+    "sha256": "9dac360dea8efb62c35f6651293ab13b98c50e94b16d5a12ebff1b345962e500"
+  },
+  "ports": [
+    {
+      "edge": {
+        "id": "trailhead",
+        "revision": 1,
+        "origin_mm": [
+          -12000,
+          8000,
+          18000
+        ],
+        "outward": "+z"
+      },
+      "join": {
+        "id": "pines-ridge-1",
+        "world": "https://pines.example/world.json",
+        "edge": {
+          "id": "west",
+          "revision": 1,
+          "origin_mm": [
+            80000,
+            5000,
+            30000
+          ],
+          "outward": "-x"
+        }
+      }
+    }
+  ]
+}

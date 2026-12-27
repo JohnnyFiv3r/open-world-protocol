@@ -1,0 +1,37 @@
+{
+  "profile": "walk/0.1",
+  "world": "https://harbor.example/world.json",
+  "release": 7,
+  "scene": {
+    "path": "harbor.glb",
+    "sha256": "1575c46e228c36038d5519d5239b2072a4848a49abde2fd87639571dda5af2e5"
+  },
+  "ports": [
+    {
+      "edge": {
+        "id": "quay",
+        "revision": 2,
+        "origin_mm": [
+          10000,
+          2000,
+          20000
+        ],
+        "outward": "+z"
+      },
+      "join": {
+        "id": "harbor-pines-1",
+        "world": "https://pines.example/world.json",
+        "edge": {
+          "id": "east",
+          "revision": 1,
+          "origin_mm": [
+            100000,
+            5000,
+            30000
+          ],
+          "outward": "+x"
+        }
+      }
+    }
+  ]
+}

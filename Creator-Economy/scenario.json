@@ -1,0 +1,288 @@
+{
+  "profile": "earn/0.1",
+  "period": "demo-01",
+  "currency": "USD",
+  "steps": [
+    {
+      "label": "Harbor history",
+      "events": [
+        {
+          "id": "e001",
+          "type": "publish",
+          "world": "https://harbor.example/world.json",
+          "creator": "harbor-studio",
+          "release": 8,
+          "enabled": true
+        },
+        {
+          "id": "e002",
+          "type": "publish",
+          "world": "https://ridge.example/world.json",
+          "creator": "ridge-publisher",
+          "release": 1,
+          "enabled": false
+        },
+        {
+          "id": "e003",
+          "type": "fund",
+          "member": "A",
+          "cents": 1500
+        },
+        {
+          "id": "e004",
+          "type": "admit",
+          "member": "A",
+          "visit": "A-prior",
+          "world": "https://harbor.example/world.json",
+          "via": "direct",
+          "human": true
+        },
+        {
+          "id": "e005",
+          "type": "play",
+          "member": "A",
+          "visit": "A-prior",
+          "from": 0,
+          "to": 240,
+          "active": true
+        },
+        {
+          "id": "e006",
+          "type": "action",
+          "member": "A",
+          "visit": "A-prior",
+          "actionId": "pier-A",
+          "confirmed": true
+        },
+        {
+          "id": "e007",
+          "type": "leave",
+          "member": "A",
+          "visit": "A-prior"
+        },
+        {
+          "id": "e008",
+          "type": "fund",
+          "member": "B",
+          "cents": 1500
+        },
+        {
+          "id": "e009",
+          "type": "admit",
+          "member": "B",
+          "visit": "B-prior",
+          "world": "https://harbor.example/world.json",
+          "via": "direct",
+          "human": true
+        },
+        {
+          "id": "e010",
+          "type": "play",
+          "member": "B",
+          "visit": "B-prior",
+          "from": 0,
+          "to": 240,
+          "active": true
+        },
+        {
+          "id": "e011",
+          "type": "action",
+          "member": "B",
+          "visit": "B-prior",
+          "actionId": "pier-B",
+          "confirmed": true
+        },
+        {
+          "id": "e012",
+          "type": "leave",
+          "member": "B",
+          "visit": "B-prior"
+        },
+        {
+          "id": "e013",
+          "type": "fund",
+          "member": "C",
+          "cents": 1500
+        },
+        {
+          "id": "e014",
+          "type": "admit",
+          "member": "C",
+          "visit": "C-prior",
+          "world": "https://harbor.example/world.json",
+          "via": "direct",
+          "human": true
+        },
+        {
+          "id": "e015",
+          "type": "play",
+          "member": "C",
+          "visit": "C-prior",
+          "from": 0,
+          "to": 240,
+          "active": true
+        },
+        {
+          "id": "e016",
+          "type": "action",
+          "member": "C",
+          "visit": "C-prior",
+          "actionId": "pier-C",
+          "confirmed": true
+        },
+        {
+          "id": "e017",
+          "type": "leave",
+          "member": "C",
+          "visit": "C-prior"
+        }
+      ]
+    },
+    {
+      "label": "Publish Coast and admit C directly",
+      "events": [
+        {
+          "id": "e018",
+          "type": "publish",
+          "world": "https://coast.example/world.json",
+          "creator": "coast-studio",
+          "release": 1,
+          "enabled": true
+        },
+        {
+          "id": "e019",
+          "type": "admit",
+          "member": "C",
+          "visit": "C-coast",
+          "world": "https://coast.example/world.json",
+          "via": "direct",
+          "human": true
+        }
+      ]
+    },
+    {
+      "label": "Ridge opens the portal",
+      "events": [
+        {
+          "id": "e020",
+          "type": "connect",
+          "portal": "ridge-coast-1",
+          "source": "https://ridge.example/world.json",
+          "world": "https://coast.example/world.json",
+          "operator": "ridge-guides",
+          "accepted": true
+        },
+        {
+          "id": "e021",
+          "type": "preview",
+          "member": "A",
+          "portal": "ridge-coast-1"
+        },
+        {
+          "id": "e022",
+          "type": "preview",
+          "member": "B",
+          "portal": "ridge-coast-1"
+        }
+      ]
+    },
+    {
+      "label": "Qualify the direct visit",
+      "events": [
+        {
+          "id": "e023",
+          "type": "play",
+          "member": "C",
+          "visit": "C-coast",
+          "from": 360,
+          "to": 420,
+          "active": true
+        },
+        {
+          "id": "e024",
+          "type": "action",
+          "member": "C",
+          "visit": "C-coast",
+          "actionId": "bell-C",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "label": "Qualify player A through Ridge",
+      "events": [
+        {
+          "id": "e025",
+          "type": "admit",
+          "member": "A",
+          "visit": "A-coast",
+          "world": "https://coast.example/world.json",
+          "via": "portal",
+          "human": true,
+          "source": "https://ridge.example/world.json",
+          "portal": "ridge-coast-1"
+        },
+        {
+          "id": "e026",
+          "type": "play",
+          "member": "A",
+          "visit": "A-coast",
+          "from": 360,
+          "to": 420,
+          "active": true
+        },
+        {
+          "id": "e027",
+          "type": "action",
+          "member": "A",
+          "visit": "A-coast",
+          "actionId": "bell-A",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "label": "Qualify player B through Ridge",
+      "events": [
+        {
+          "id": "e028",
+          "type": "admit",
+          "member": "B",
+          "visit": "B-coast",
+          "world": "https://coast.example/world.json",
+          "via": "portal",
+          "human": true,
+          "source": "https://ridge.example/world.json",
+          "portal": "ridge-coast-1"
+        },
+        {
+          "id": "e029",
+          "type": "play",
+          "member": "B",
+          "visit": "B-coast",
+          "from": 360,
+          "to": 420,
+          "active": true
+        },
+        {
+          "id": "e030",
+          "type": "action",
+          "member": "B",
+          "visit": "B-coast",
+          "actionId": "bell-B",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "label": "Close the simulated month",
+      "events": [
+        {
+          "id": "e031",
+          "type": "close",
+          "period": "demo-01"
+        }
+      ]
+    }
+  ]
+}

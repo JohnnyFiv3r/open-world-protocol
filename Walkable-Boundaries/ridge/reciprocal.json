@@ -1,0 +1,14 @@
+{
+  "id": "pines-ridge-1",
+  "world": "https://ridge.example/world.json",
+  "edge": {
+    "id": "trailhead",
+    "revision": 1,
+    "origin_mm": [
+      -12000,
+      8000,
+      18000
+    ],
+    "outward": "+z"
+  }
+}

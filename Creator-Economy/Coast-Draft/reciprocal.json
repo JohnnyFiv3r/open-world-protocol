@@ -1,0 +1,14 @@
+{
+  "id": "harbor-coast-1",
+  "world": "https://coast.example/world.json",
+  "edge": {
+    "id": "north",
+    "revision": 1,
+    "origin_mm": [
+      0,
+      0,
+      0
+    ],
+    "outward": "+z"
+  }
+}

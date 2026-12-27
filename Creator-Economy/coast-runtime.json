@@ -1,0 +1,16 @@
+{
+  "world": "https://coast.example/world.json",
+  "release": 1,
+  "sha256": "1395c9bf000b6b49a3666aa33ddc4b9efe7db861dcc7b26a88c5b5d3e2b290a1",
+  "displayName": "Coast Observatory",
+  "units": "metres",
+  "up": "+y",
+  "spawnCandidates": [[4.7,0,-10.4], [-2.8,0,-10.2], [1.2,0,-14.4]],
+  "bell": {
+    "mesh": 0,
+    "primitive": 0,
+    "pivot": [3.25,2.45,-12],
+    "axis": [0.866025404,0,0.5],
+    "usePoint": [2.4,0,-10.7]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "period": "demo-01",
+  "currency": "USD",
+  "units": "cents",
+  "checkpoints": [
+    {
+      "label": "Harbor history",
+      "creator": 0,
+      "operator": 0,
+      "prior": 2250,
+      "reserve": 450,
+      "hosting": 900,
+      "platform": 900,
+      "closed": false
+    },
+    {
+      "label": "Publish Coast and admit C directly",
+      "creator": 0,
+      "operator": 0,
+      "prior": 2250,
+      "reserve": 450,
+      "hosting": 900,
+      "platform": 900,
+      "closed": false
+    },
+    {
+      "label": "Ridge opens the portal",
+      "creator": 0,
+      "operator": 0,
+      "prior": 2250,
+      "reserve": 450,
+      "hosting": 900,
+      "platform": 900,
+      "closed": false
+    },
+    {
+      "label": "Qualify the direct visit",
+      "creator": 150,
+      "operator": 0,
+      "prior": 2100,
+      "reserve": 450,
+      "hosting": 900,
+      "platform": 900,
+      "closed": false
+    },
+    {
+      "label": "Qualify player A through Ridge",
+      "creator": 300,
+      "operator": 30,
+      "prior": 1950,
+      "reserve": 420,
+      "hosting": 900,
+      "platform": 900,
+      "closed": false
+    },
+    {
+      "label": "Qualify player B through Ridge",
+      "creator": 450,
+      "operator": 60,
+      "prior": 1800,
+      "reserve": 390,
+      "hosting": 900,
+      "platform": 900,
+      "closed": false
+    },
+    {
+      "label": "Close the simulated month",
+      "creator": 450,
+      "operator": 60,
+      "prior": 1800,
+      "reserve": 390,
+      "hosting": 900,
+      "platform": 900,
+      "closed": true
+    }
+  ],
+  "totals": {
+    "funded": 4500,
+    "hosting": 900,
+    "platform": 900,
+    "creatorHold": 0,
+    "reserve": 390,
+    "creators": {
+      "coast-studio": 450,
+      "harbor-studio": 1800
+    },
+    "operators": {
+      "ridge-guides": 60
+    }
+  },
+  "receipts": [
+    {
+      "member": "A",
+      "role": "creator",
+      "beneficiary": "coast-studio",
+      "world": "https://coast.example/world.json",
+      "cents": 150
+    },
+    {
+      "member": "A",
+      "role": "creator",
+      "beneficiary": "harbor-studio",
+      "world": "https://harbor.example/world.json",
+      "cents": 600
+    },
+    {
+      "member": "A",
+      "role": "operator",
+      "beneficiary": "ridge-guides",
+      "world": "https://coast.example/world.json",
+      "cents": 30
+    },
+    {
+      "member": "A",
+      "role": "reserve",
+      "beneficiary": null,
+      "world": null,
+      "cents": 120
+    },
+    {
+      "member": "A",
+      "role": "hosting",
+      "beneficiary": null,
+      "world": null,
+      "cents": 300
+    },
+    {
+      "member": "A",
+      "role": "platform",
+      "beneficiary": null,
+      "world": null,
+      "cents": 300
+    },
+    {
+      "member": "B",
+      "role": "creator",
+      "beneficiary": "coast-studio",
+      "world": "https://coast.example/world.json",
+      "cents": 150
+    },
+    {
+      "member": "B",
+      "role": "creator",
+      "beneficiary": "harbor-studio",
+      "world": "https://harbor.example/world.json",
+      "cents": 600
+    },
+    {
+      "member": "B",
+      "role": "operator",
+      "beneficiary": "ridge-guides",
+      "world": "https://coast.example/world.json",
+      "cents": 30
+    },
+    {
+      "member": "B",
+      "role": "reserve",
+      "beneficiary": null,
+      "world": null,
+      "cents": 120
+    },
+    {
+      "member": "B",
+      "role": "hosting",
+      "beneficiary": null,
+      "world": null,
+      "cents": 300
+    },
+    {
+      "member": "B",
+      "role": "platform",
+      "beneficiary": null,
+      "world": null,
+      "cents": 300
+    },
+    {
+      "member": "C",
+      "role": "creator",
+      "beneficiary": "coast-studio",
+      "world": "https://coast.example/world.json",
+      "cents": 150
+    },
+    {
+      "member": "C",
+      "role": "creator",
+      "beneficiary": "harbor-studio",
+      "world": "https://harbor.example/world.json",
+      "cents": 600
+    },
+    {
+      "member": "C",
+      "role": "reserve",
+      "beneficiary": null,
+      "world": null,
+      "cents": 150
+    },
+    {
+      "member": "C",
+      "role": "hosting",
+      "beneficiary": null,
+      "world": null,
+      "cents": 300
+    },
+    {
+      "member": "C",
+      "role": "platform",
+      "beneficiary": null,
+      "world": null,
+      "cents": 300
+    }
+  ]
+}
