@@ -1,6 +1,6 @@
 # Publish Coast and earn from discovery
 
-**Give this entire folder to Codex.** The implementation request is in `Codex-Multiplayer-Worlds-Prompt.md`. The updated specification is in `Walkable-Boundaries/Open-World-Boundaries-v0.1.md`. Start with §8 for the economy.
+**Give this entire folder to Codex.** The implementation request is in `Codex-Multiplayer-Worlds-Prompt.md`. The updated specification is in `Walkable-Boundaries/Open-World-Boundaries-v0.1.md`. Read §0 for independence and portable identity, §8 for the economy and §9 for the world-browser experience.
 
 > Read START-HERE.md and execute Codex-Multiplayer-Worlds-Prompt.md end to end. Prioritize the live creator publication, party crossing and earnings demo. Use the included Coast upload. Run the supplied checks, build the app and show the evidence.
 
@@ -20,7 +20,7 @@ The price, amounts, caps and short activity windows are demo assumptions. Each m
 
 ## What Codex builds
 
-Start three live worlds and a private fourth draft. Publish the fourth from the creator view, connect it from a separate portal operator view while the party is moving and show the same shared bell to all three players. Compute live balances from server events, close once and recover after restart. The prompt also specifies independent operators, a fifth world, fault handling, XR and load testing.
+Start three live worlds and a private fourth draft. Publish the fourth from the creator view, connect it from a separate portal operator view while the party is moving and show the same shared bell to all three players. Compute live balances from server events, close once and recover after restart. The prompt also specifies independent operators, a fifth world, a portable persona and one verified cross-world achievement, a persistent launcher-like web shell, fault handling, XR and load testing. World operators fund their own hosting; the simulated hosting earmark is not a subsidy. A Chromium-based desktop shell is a follow-on evaluation, not a requirement to finish the first demo.
 
 | Included input | Purpose |
 |---|---|

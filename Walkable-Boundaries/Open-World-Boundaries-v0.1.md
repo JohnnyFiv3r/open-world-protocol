@@ -1,12 +1,48 @@
 # Open World Protocol · Walkable Boundaries and the Creator Economy
 
-**24 December 2026 · Experimental profiles `walk/0.1` and `earn/0.1`**
+**28 December 2026 · Experimental profiles `walk/0.1` and `earn/0.1`; core continuity and client architecture clarified**
 
 **Publish a world, give it an address and let other people earn by helping players find it.** Coast Studio publishes a cliffside observatory while a party explores three connected worlds. Ridge Guides opens a portal to the observatory. One visitor comes directly and two come through the portal. Coast earns from all three qualifying visits. Ridge earns from the two it introduced.
 
 **Section 8** gives the creator demo and its worked example. Sections 1–7 define and test the optional road profile. The filename tracks the unchanged road version. Enrollment, referral terms and statements are separate records. A world can be open to visitors without either profile.
 
-**Multiplayer scope.** In the offline road tests, one trusted client simulates motion. In the multiplayer Lab, an authoritative service commits movement, admissions, transfers and shared actions. The client retains rendering, prediction, controls and XR tracking. A separate economy service consumes verified events. Operators never earn from unverified browser counters.
+**Multiplayer scope.** In the offline road tests, one trusted client simulates motion. In the multiplayer Lab, world-authoritative services commit movement, admissions, transfers and shared actions. The client retains rendering, prediction, controls and XR tracking. A separate economy service consumes verified events. Operators never earn from unverified browser counters. Co-locating those services in the Lab is a deployment convenience, not a network ownership model.
+
+## 0. Architecture and economic boundary
+
+OWP is a protocol for the open web of multiplayer worlds, not a centrally hosted game or game creation platform. The internet supplies the address space. Independent creators and their tools (including AI agents) supply the experiences. Operators choose, maintain and pay for their own hosting, simulation, content delivery, gameplay and local moderation. They may buy managed services or share infrastructure; OWP does not require each to operate physical servers. Neither the protocol nor its reference service promises hosting, creator tools, distribution, traffic, subsidized compute or revenue.
+
+The network-level product opportunity is continuity and commerce: a player can enter an unfamiliar world with the same portable persona and recognized progression, and a creator can accept that player and optionally earn from verified engagement. The client experience is a second opportunity, described in §9. Both must remain replaceable.
+
+| Plane | Responsibility and ownership |
+|---|---|
+| World/operator | Canonical URL, release, admission, simulation, persistence, local gameplay, hosting bill and local safety. Owns all high-frequency state. |
+| Portable player continuity | User-selected or mutually trusted identity/profile provider, portable achievements and entitlements, issuer policies, consent, revocation and recovery. |
+| Optional economy | Independently operated verification and settlement service for participating operators. Receives bounded verified events, not a universe-wide movement stream. |
+| Client/experience | World discovery, links, rendering, portable profile UX, permissions, travel and recovery; standard browsers and competing clients are valid. |
+
+There is no global ticking simulation, central parcel inventory or required shared vendor. A world has a stable HTTPS identity independent of its runtime instances. A crowded world is its operator's scaling problem; horizontal growth in the number of worlds is not the same as scaling one crowd. Common admission, identity or settlement providers may still become bottlenecks and need independent capacity measurements. The reference deployment can begin with a single provider and shared simulation engine, then move to separately operated authorities; a shared cluster is not proof of federation.
+
+### 0.1 Portable player record and progression
+
+Portable identity and recognition are core goals for interoperable multiplayer, not an optional cosmetic feature. A road-only implementation or anonymous local visit need not use an account. For authenticated travel, a compatible destination must be able to validate a scoped, expiring identity assertion from a provider it trusts, recognize the same player on subsequent visits and read authorized portable claims. It can deny admission, decline unsupported providers or substitute unsupported appearances. It must not silently create a different account for a recognized subject. A single Lab issuer is sufficient to demonstrate continuity; no globally compulsory identity operator is implied.
+
+The following are **design requirements for the companion continuity contract**, not final wire schemas. Keep them outside the closed road schema. Reuse established identity standards where appropriate and document the actual trust model.
+
+| Record or class | Authority and semantics |
+|---|---|
+| Portable player record | Stable issuer-qualified subject, profile revision, user-controlled display name/avatar reference and preferences, scoped discovery of claims. Pairwise identifiers may be used per world; the provider retains continuity without revealing a global tracking identifier. |
+| Local progression | World-owned levels, inventory, quests and abilities stay under that world's rules. No automatic transfer of local power, property or NPC history. |
+| Network progression | Issuer-qualified, versioned achievements or XP under a named policy. World servers submit verified evidence to the trusted issuer; the issuer validates eligibility, quotas and deduplication before awarding a claim. Destinations recognize supported claims under their published policy, not arbitrary self-issued XP. |
+| Rewards and entitlements | Issuer-qualified, scoped, revocable claims with explicit redemption/usage policy. Portable recognition is distinct from fungibility or cash value; no unrestricted item/currency transfer or universal spending in this draft. Creator/referral statements in §8 are a separate ledger. |
+
+Bind proof to the intended relying party and purpose, expiry and authenticated issuer. Include stable event IDs, world/issuer, player subject (or provider-resolvable pseudonym), achievement or entitlement namespace and policy version. Preserve a claim's provenance, validity and status; support revocation and replay-safe awarding. The shared service must reject forged, untrusted, expired, duplicate or disallowed evidence. Never accept client-declared scores; even trusted world operators require bounded award authority and audit/fraud controls. Other worlds may recognize the semantic fact of a supported achievement without granting local advantages. Exchange only minimum authorized data; no full cross-world history, payment credentials or private memory to world operators. Export and recovery, multi-provider trust and migration remain explicit future interoperability requirements.
+
+The first live demo must show the same portable persona entering distinct world origins, earning one non-monetary verified network achievement (e.g. Coast visit/bell under a named demo policy), and seeing it on return to a different world and after reconnect. A second trusted world recognizes that claim without reading Coast's local game database. Duplicate and forged awards must fail. This is not an additional paid reward or a change to the deterministic earnings amounts in §8.
+
+### 0.2 Economic independence
+
+No baseline OWP operator hosting commitment. A world operator may monetize independently, or opt into a shared membership, discovery or other compatible settlement program. A provider may charge for identity, settlement, discovery or other value-added services; no mandatory rent or universal subscription is implied by the protocol. The optional §8 membership allocation is a deliberately fixed rehearsal policy, not a production tariff. Its hosting line is a simulated earmark only and does not cover, guarantee or reimburse operator hosting by default. A future program may explicitly elect to pay independently hosted operators against contracted terms; that is separate from the protocol. Do not conflate platform revenue with profit: identity security, verification, fraud, moderation coordination and settlement have costs even when world compute is external.
 
 ### Why a road needs a contract
 
@@ -186,7 +222,7 @@ This borrows the separation of consent, exact acceptance and current authority f
 
 - **Optional shared construction inside one world.** Give an agent a bounded parcel, an expected base release, an edit scope and a protected boundary it cannot change. Merge only after revalidating all approaches. Conflicting edits require a fresh base. This is a separate authoring workflow.
 - **Required for multiplayer.** Introduce a transfer ID, a short-lived destination reservation and durable ownership records. Disable old authority before one-time destination admission. Replay requests idempotently. After a lost acknowledgement, query the recorded result and freeze disputed control until resolved. Timeout alone cannot justify spawning another active copy.
-- **Optional identity, objects and NPC memory.** Start with an optional pairwise recognition grant. Carry a permitted fact or reference with provenance and expiry. Keep raw memory local by default. Let the destination accept, substitute or decline cosmetics. Keep scarce items, transferable balances and ownership transfers out until a separate custody protocol exists. The simulated statements in §8 have no transfer or spending capability. memoriesQL could back an NPC’s own history without becoming a format every world must implement.
+- **Portable identity and optional objects/NPC memory.** Implement the authenticated continuity contract in §0.1 for the multiplayer Lab. Use scoped recognition grants. Carry a permitted fact or reference with provenance and expiry. Keep raw memory local by default. Let the destination accept, substitute or decline cosmetics. Keep scarce items, transferable balances and ownership transfers out until a separate custody protocol exists. The simulated statements in §8 have no transfer or spending capability. memoriesQL could back an NPC’s own history without becoming a format every world must implement.
 
 ## 7. Release tests and evidence
 
@@ -234,9 +270,9 @@ For the reference month each funded account contributes **$15.00 net**. Assume p
 | Allocation | Per member | Rule |
 |---|---:|---|
 | Creator earnings · 50% | $7.50 | Divide by qualified activity in enrolled worlds, then credit their creators. |
-| Hosting · 20% | $3.00 | Reserve for infrastructure. No assumption that this covers actual costs. |
+| Hosting · 20% | $3.00 | Simulated earmark retained for fixture compatibility. Operators pay their own hosting; no automatic subsidy, reimbursement or hosting obligation. |
 | Discovery · 10% | $1.50 | Pay only attributable first visits. Unused funds stay in a named referral reserve. |
-| Platform · 20% | $3.00 | Credit the platform’s simulated operating account. |
+| Platform · 20% | $3.00 | Credit the optional economy provider’s simulated operating account, not a mandatory protocol fee. |
 
 The creator’s share of a visit is the same whether the player arrived directly or through a compensated portal. The separate discovery budget gives a curator a reason to send people to another operator’s world.
 
@@ -291,4 +327,27 @@ The service must recompute open estimates from verified facts. Persist a durable
 
 The browser demo must show a real publish action creating a previously unavailable URL, a live operator connection, a direct control visitor, two independent referral decisions, both payee balances, a closed month and recovery after restart. Test a duplicate crossing, simultaneous devices, a new world release, a direct-first revisit, denied admission, fake traffic, stale terms and a second close. Verify each payee’s view hides the other operator’s private statement and all cross-world histories.
 
-The commercial question is how many small worlds earn enough to stay available. Track the percentage of enrolled active worlds whose net creator earnings cover measured hosting cost, qualified discoveries per active portal and repeat visits after discovery. Compare referral and direct cohorts. A simulated allocation alone cannot establish profitability. Price, real costs, fraud operations, moderation and payment obligations need separate work before launch.
+The commercial question is how many independently operated small worlds earn enough to stay available (including those that monetize outside the optional program). Measure the continuity/settlement provider's own unit costs separately from the operators' hosting and creation costs. Track the percentage of enrolled active worlds whose net creator earnings cover measured hosting cost, qualified discoveries per active portal and repeat visits after discovery. Compare referral and direct cohorts. A simulated allocation alone cannot establish profitability. Price, real costs, fraud operations, moderation and payment obligations need separate work before launch.
+
+
+## 9. Optional world browser / launcher experience
+
+The protocol should work from an ordinary HTTPS link in a standard browser. The product thesis is a dedicated world browser: a consistent, game-native surface for exploring worlds, akin to a launcher and spatial browser together. It is a replaceable relying client, not a mandatory store, centralized catalog, proprietary rendering engine or exclusive identity provider.
+
+### 9.1 Experience contract
+
+- **Home / explore:** resume last world, direct address entry, open a shared link, bookmarks, recently visited destinations, optional independent catalogs and search. A previously unknown compliant address must work without an app update or marketplace listing.
+- **Persistent player shell:** a single persona, portable progression and recognized entitlements, party/invite state, accessibility and comfort settings, permissions and account recovery. Distinguish world-local state and pending/unverified global claims. Provide user-controlled sign-out, provider selection where supported and profile export.
+- **Play:** minimize chrome during gameplay; retain a trusted pause/escape surface for home/back, destination identity, operator/origin, connection status, controls, safety/reporting and referral disclosure. Preserve camera/controls and XR session where supported by the reference renderer. Never imply arbitrary embedded web apps can share an XR session.
+- **Transitions:** preflight destination, consent, admission, bounded preview and resolution. Offer retry and local home after denial/outage. Show a readable operator identity and URL in trusted UI; fullscreen must not hide security decisions.
+- **Economy:** show player entitlements and optional provider terms without requiring payments to explore; creator/publisher and portal operator views remain separate permissioned surfaces. Do not position the client as gatekeeper of independent commerce.
+
+### 9.2 Delivery path
+
+1. **First reference:** enhance the existing persistent Three.js/WebXR shell into an installable web experience where available, with ordinary browser fallback, a stable deep-link/join route and keyboard/controller-friendly home and in-world overlay. No custom Chromium build for the first proof. WebXR is capability-detected; desktop remains playable.
+2. **Optional desktop proof:** evaluate a maintained Chromium-based shell (e.g. Electron or CEF) only after the web demo works. Package the same core client in a launcher-like UI with native open-link handling and optional fullscreen. Verify actual WebXR/headset support rather than assuming parity with a browser. A browser extension/configured browser is an alternative if it achieves the UX without needing privileged native code.
+3. **Later:** consider a dedicated Chromium distribution only if measured capability or lifecycle needs cannot be met by standard web or a maintained wrapper. Own the security-update, sandbox, origin isolation, permission and distribution burden before doing so.
+
+The Lab keeps world content as validated data; it never executes world-supplied scripts. If later profiles permit executable worlds, use isolated origins/processes with explicit capability grants; no access to shell tokens, host files, native bridges, other worlds' data or arbitrary network resources. Do not weaken Chromium's security controls. Keep the trusted shell visually distinguishable from world content. A wrapper must sandbox untrusted renderers, disable privileged native integration for remote content, validate IPC sender and arguments, and preserve TLS and origin protections. Credentials and signing keys stay outside worlds. Cache only allowed assets with integrity checks; support clearing and deletion.
+
+Acceptance: open direct links in a normal browser and the reference shell; move through independently addressed worlds without a client rebuild; show one player profile and a verified achievement across origins; maintain trusted exit/permissions controls; handle a blocked destination and return home; prove a new unknown world can be published without a catalog operator. Measure cold/warm join and transition latency, frame continuity, device support and session recovery. The player shell is a distribution/experience opportunity, not an obligation that the OWP standard or its maintainer must fund every client or world.

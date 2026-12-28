@@ -4,13 +4,15 @@ An open protocol proposal for a web-native universe of interconnected, independe
 
 Every world has an address. Creators can publish a new destination with its own mechanics and inhabitants. Other operators can link to it through portals or continuously walkable boundaries. Players should be able to move between worlds with continuity of identity and appearance, subject to the destination's authority and consent.
 
+OWP is connective infrastructure, not a game hosting or authoring platform. World operators control and pay for their own hosting, simulation, content delivery and gameplay. Portable player identity, verified progression and recognized entitlements are core continuity goals; optional settlement services can reward creators and referring portals without funding every world's compute. A dedicated world browser/launcher is a product opportunity, not a required client.
+
 AI-assisted authoring can lower the effort required to create worlds. The protocol should make interoperable publishing practical for independent creators and provide optional economic incentives for building destinations and helping players discover them. Three.js and WebXR are the proposed reference client stack.
 
 ## Project status
 
 This repository contains an experimental specification, a reproducible offline kit and an implementation plan. The offline kit models world boundaries, pose transitions, publication agreements and simulated earnings. It does not yet implement live multiplayer, a production identity system, real payments, a hosted federation or a shipping XR client.
 
-The specification defines two optional profiles:
+The specification describes the protocol/service ownership boundary and planned continuity contract (§0), an optional world-browser experience (§9), and two optional profiles:
 
 - `walk/0.1` for mutually agreed, geometrically valid walkable boundaries.
 - `earn/0.1` for opt-in creator and portal-referral earnings, based on verified activity and explicit attribution.
@@ -48,7 +50,8 @@ The expected demo result is $4.50 in simulated creator earnings and $0.60 in sim
 1. Implement the reference Three.js client and authoritative multiplayer service with end-to-end tests for traversing linked worlds.
 2. Demonstrate publication of a fourth world while a party is online, a live portal from an independently authorized operator, and continuity of shared interactions.
 3. Demonstrate replay-safe creator and referral allocations, with explicit operator consent and provision for revenue reconciliation after recovery.
-4. Evaluate XR traversal, cross-origin federation, portable identity, security boundaries, failure recovery and multiplayer load.
+4. Prove portable persona and verified non-monetary progression across distinct origins, and evaluate XR traversal, cross-origin federation, security boundaries, recovery and multiplayer load.
+5. Evaluate a launcher-like Chromium-based desktop client only after the standard-browser/PWA reference experience works; no mandatory browser fork or proprietary hosting.
 
 The handoff records detailed acceptance criteria. Implementation remains planned.
 
